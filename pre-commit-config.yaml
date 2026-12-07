@@ -1,7 +1,7 @@
 # Local pre-commit checks. Enable once per clone:
 #   pre-commit install
 # The Betterleaks binary must be on PATH (for example `brew install betterleaks`);
-# see the developer guide in wbc-common/ghe-as-code.
+# see the developer guide in myrepo-common/ghe-as-code.
 repos:
   - repo: local
     hooks:
