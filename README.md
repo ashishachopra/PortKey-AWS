@@ -8,3 +8,5 @@ This repository is a governed documentation starter for the aieng.portkey.* area
 •	.betterleaks.toml — custom secret-detection rules. </br>
 
 It is intended to host Guardrails documentation and related guidance for Portkey-based AI services.
+
+## The official GitHub repo for deploying Portkey on Amazon EKS using Helm is the Portkey-AI Helm Charts repository. It contains both the Hybrid Gateway and Full App Helm deployments, along with EKS-specific instructions.
