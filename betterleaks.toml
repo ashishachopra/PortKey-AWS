@@ -10,7 +10,7 @@
 # For a genuine false positive, add an inline `betterleaks:allow` comment or a
 # `.betterleaksignore` fingerprint, and explain why in the pull request.
 #
-# The source is config/repo-template/ in wbc-common/ghe-as-code. Hydration adds
+# The source is config/repo-template/ in myrepo-common/ghe-as-code. Hydration adds
 # this file where it is missing and never overwrites a repository's copy, so a
 # repository may tune its own rules for the hook. The required security gate
 # scans each pull request's added lines with the central copy of this file and
@@ -18,24 +18,24 @@
 # - keywords must be lower case; they are matched against lower-cased content.
 # - test filter changes with the real binary (scripts/tests in ghe-as-code do):
 #   in Betterleaks 1.9 a `$` inside a group, such as `(?:$|\.)`, matched nothing.
-# - wbc-env-file-secret skips reference variable names (`*_NAME`, `*_URL`,
+# - myrepo-env-file-secret skips reference variable names (`*_NAME`, `*_URL`,
 #   `*_ID`, ...), so a Key Vault secret name in .env.example is not a finding.
 #   Only the name is checked: `User_Id=` inside a value does not suppress it.
 #   `TOKENIZ...` names are skipped unless they also name a credential.
-# - wbc-password-cli-flag skips prose only in documentation files (.md, .rst,
+# - myrepo-password-cli-flag skips prose only in documentation files (.md, .rst,
 #   .txt, .adoc): a password flag followed by a lower-case word and at least
 #   two more plain words, as a sentence reads. In scripts and code every
 #   literal value after a password flag is a finding, even when plain words
 #   follow it. (No example is spelled out here: this file is itself scanned.)
 
-title = "ddai-westpac starter rules"
+title = "ddai-repo starter rules"
 betterleaksMinVersion = "v1.9.0"
 
 [extend]
 useDefault = true
 
 [[rules]]
-id = "wbc-password-escaped-quotes"
+id = "myrepo-password-escaped-quotes"
 description = "Password literal inside an escaped string, such as a notebook cell or embedded YAML."
 regex = '''(?i)passw(?:or)?d[\w.-]{0,30}\\{0,2}["']?[ \t]{0,3}(?:=|:)[ \t]{0,3}\\{1,2}["']([^"'\\\r\n]{5,100})\\{1,2}["']'''
 keywords = ["passw"]
@@ -45,7 +45,7 @@ filter.containsAny(lower(finding["secret"]), ["${", "{{", "your", "changeme", "e
 '''
 
 [[rules]]
-id = "wbc-password-typed-default"
+id = "myrepo-password-typed-default"
 description = "Password with a hardcoded default in a type-annotated assignment."
 regex = '''(?i)passw(?:or)?d\w*[ \t]*:[ \t]*[\w\[\]|. ]{1,40}?=[ \t]*["']([^"'\r\n]{4,100})["']'''
 keywords = ["passw"]
@@ -55,7 +55,7 @@ filter.containsAny(lower(finding["secret"]), ["${", "{{", "your", "changeme", "e
 '''
 
 [[rules]]
-id = "wbc-password-cli-default"
+id = "myrepo-password-cli-default"
 description = "Command-line password option with a hardcoded default value."
 regex = '''(?i)["']--?[\w-]*passw(?:or)?d[\w-]*["'][^)\r\n]{0,160}?default[ \t]*=[ \t]*["']([^"'\r\n]{4,100})["']'''
 keywords = ["passw"]
@@ -65,7 +65,7 @@ filter.containsAny(lower(finding["secret"]), ["${", "{{", "your", "changeme", "e
 '''
 
 [[rules]]
-id = "wbc-password-cli-flag"
+id = "myrepo-password-cli-flag"
 description = "Password passed literally to a command-line flag."
 regex = '''(?i)(?:^|[ \t])--?[\w-]*passw(?:or)?d[\w-]*(?:=|[ \t]+)([^\s'"\\]{4,100})'''
 keywords = ["passw"]
@@ -81,7 +81,7 @@ filter.containsAny(lower(finding["secret"]), ["your", "changeme", "example", "xx
 '''
 
 [[rules]]
-id = "wbc-env-file-secret"
+id = "myrepo-env-file-secret"
 description = "Credential-named assignment with a value in a .env file."
 regex = '''(?m)^[ \t]*(?:export[ \t]+)?[A-Z0-9_]*(?:SECRET|PASSWORD|PASSWD|PWD|API_KEY|APIKEY|TOKEN|PRIVATE_KEY|ACCESS_KEY)[A-Z0-9_]*[ \t]*=[ \t]*["']?([^\s"'#]{6,200})'''
 keywords = ["secret", "password", "passwd", "pwd", "api_key", "apikey", "token", "private_key", "access_key"]
@@ -97,13 +97,13 @@ filter.containsAny(lower(finding["secret"]), ["your", "changeme", "example", "xx
 '''
 
 [[rules]]
-id = "wbc-basic-auth-header"
+id = "myrepo-basic-auth-header"
 description = "HTTP Basic authorization header with literal credentials."
 regex = '''(?i)\b(?:authorization|auth[_-]?header|proxy-authorization)\b["']?[ \t]{0,3}[:=,][ \t]{0,3}["']?basic[ \t]+([a-z0-9+/]{8,}={0,2})'''
 keywords = ["basic"]
 
 [[rules]]
-id = "wbc-informatica-pmcmd-password"
+id = "myrepo-informatica-pmcmd-password"
 description = "Informatica pmcmd command with a plaintext password (-p or -password)."
 regex = '''(?i)\bpmcmd\b[^\r\n"]{0,300}?[ \t]-p(?:assword)?[ \t]+([^\s"&]{4,100})'''
 keywords = ["pmcmd"]
@@ -112,7 +112,7 @@ filter.matchesAny(finding["secret"], [`^[$<{%]`])
 '''
 
 [[rules]]
-id = "wbc-xml-password-attribute"
+id = "myrepo-xml-password-attribute"
 description = "Password stored in an XML name/value attribute pair, as in Informatica or SSIS exports."
 regex = '''(?i)name[ \t]*=[ \t]*["'][^"']{0,40}passw(?:or)?d[^"']{0,40}["'][ \t\r\n]+value[ \t]*=[ \t]*["']([^"'\r\n]{4,100})["']'''
 keywords = ["passw"]
