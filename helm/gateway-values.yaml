@@ -1,0 +1,23 @@
+image:
+  repository: portkey/enterprise-gateway
+  tag: "1.10.24"
+
+imageCredentials:
+  - name: portkeyenterpriseregistrycredentials
+    create: false
+
+environment:
+  data:
+    SERVICE_NAME: portkey-gateway
+    CACHE_STORE: redis
+    LOG_STORE: s3
+    LOG_STORE_REGION: us-east-1
+    LOG_STORE_GENERATIONS_BUCKET: <your-s3-bucket>
+    LOG_STORE_ACCESS_KEY: <your-access-key>
+    LOG_STORE_SECRET_KEY: <your-secret-key>
+    PORTKEY_CLIENT_AUTH: <your-portkey-client-jwt>
+
+redis:
+  enabled: false
+  host: <your-redis-endpoint>
+  port: 6379
