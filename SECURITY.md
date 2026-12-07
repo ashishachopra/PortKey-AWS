@@ -13,9 +13,6 @@ use obvious placeholders in samples such as `.env.example`.
 
 If a secret is committed or a secret-scanning alert is raised, rotate the
 credential first, then remove it from the code and close the alert with the
-right reason. Deleting the file does not remove it from Git history. See the
-[developer guide](https://ddai-westpac.ghe.com/wbc-common/ghe-as-code/blob/main/docs/developer-guide.md).
+right reason. Deleting the file does not remove it from Git history. 
 
-Repository security is governed by the enterprise
-[security operating model](https://ddai-westpac.ghe.com/wbc-common/ghe-as-code/blob/main/docs/security-operating-model.md),
-including the central pull-request security gate and remediation lanes.
+Repository security should be governed by the enterprise including the central pull-request security gate and remediation lanes.
