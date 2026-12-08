@@ -16,7 +16,7 @@ cache:
   enabled: true
   type: "elasticache"
   redis:
-    host: "<redis-endpoint>"
+    host: ""
     port: 6379
 
 dataService:
