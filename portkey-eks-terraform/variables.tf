@@ -1,18 +1,33 @@
 variable "region" {
-  default = "us-east-1"
+  type        = string
+  description = "AWS region"
 }
 
 variable "cluster_name" {
-  default = "portkey-eks"
+  type        = string
+  description = "EKS cluster name"
 }
 
 variable "namespace" {
-  default = "portkey"
+  type        = string
+  default     = "portkey"
 }
 
-variable "docker_username" {}
-variable "docker_password" {}
+variable "docker_username" {
+  type        = string
+  sensitive   = true
+}
 
-variable "portkey_client_auth" {}
-variable "s3_bucket" {}
-variable "redis_endpoint" {}
+variable "docker_password" {
+  type        = string
+  sensitive   = true
+}
+
+variable "portkey_license" {
+  type        = string
+  sensitive   = true
+}
+
+variable "organisation_id" {
+  type        = string
+}
