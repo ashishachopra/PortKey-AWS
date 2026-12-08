@@ -9,8 +9,13 @@ This project deploys:
 - Portkey Gateway via Helm
 
 ## Usage
-terraform init
+```
+terraform init 
 terraform apply
-
 ./scripts/update-kubeconfig.sh
 kubectl get pods -n portkey
+```
+
+## References
+https://github.com/Portkey-AI , </br>
+https://github.com/Portkey-AI/helm/blob/main/charts/portkey-app/docs/installation.md
