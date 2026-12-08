@@ -1,0 +1,23 @@
+gateway:
+  image:
+    repository: portkeyai/gateway
+    username: ""
+    password: ""
+  licenceKey: ""
+  organisationId: ""
+  serviceAccountName: "gateway-sa"
+
+logs:
+  enabled: true
+  s3Bucket: "<your-s3-bucket>"
+  region: "<your-region>"
+
+cache:
+  enabled: true
+  type: "elasticache"
+  redis:
+    host: "<redis-endpoint>"
+    port: 6379
+
+dataService:
+  enabled: true
