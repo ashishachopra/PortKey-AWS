@@ -1,0 +1,33 @@
+gateway:
+  image:
+    repository: portkeyai/gateway
+    username: ""
+    password: ""
+  licenceKey: ""
+  organisationId: ""
+  replicas: 2
+  resources:
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+    requests:
+      cpu: "250m"
+      memory: "256Mi"
+
+cache:
+  enabled: true
+  type: "redis"
+  redis:
+    architecture: standalone
+    resources:
+      limits:
+        cpu: "200m"
+        memory: "256Mi"
+
+logs:
+  enabled: true
+  s3Bucket: "<your-s3-bucket>"
+  region: "<your-region>"
+
+dataService:
+  enabled: true
